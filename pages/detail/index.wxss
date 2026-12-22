@@ -1,0 +1,9 @@
+.stage { position: relative; background: #ebf1fa; border-radius: 40rpx; overflow: hidden; }
+.stage image { width: 100%; height: 438rpx; }
+.like { width: 85rpx; height: 85rpx; background: white; border-radius: 50%; }
+.like image { width: 42rpx; height: 42rpx; }
+.name { font-size: 48rpx; font-weight: 760; }
+.cue { margin-top: 10rpx; line-height: 1.8; }
+.num { margin-top: 8rpx; font-weight: 650; font-size: 27rpx; }
+.step { margin-top: 18rpx; align-items: flex-start; line-height: 1.7; }
+.partner { background: #e1f3f1; color: #376a64; line-height: 1.8; }

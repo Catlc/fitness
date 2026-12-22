@@ -1,0 +1,24 @@
+<view class="screen" wx:if="{{session}}">
+  <view class="card poster">
+    <view class="tag">{{session.date}} · {{session.label}}训练</view>
+    <view class="headline">今天完成得不错</view>
+    <view class="muted">{{session.items.length}} 个动作 · {{session.sets}} 组 · {{session.minutes}} 分钟</view>
+    <view class="paper">
+      <view wx:for="{{groups}}" wx:key="key" wx:for-item="group" class="group">
+        <view class="tag">{{group.label}}</view>
+        <view wx:for="{{group.rows}}" wx:key="id" class="line between" data-id="{{item.id}}" bindtap="detail">
+          <view class="grow"><view>{{item.name}}</view><view class="tiny" wx:if="{{item.note}}">{{item.note}}</view></view>
+          <text class="muted">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="between section"><text class="tiny">练什么 · 实际训练记录</text><text class="tag">{{session.date}}</text></view>
+  </view>
+  <view class="row section">
+    <button class="secondary grow" bindtap="share">分享图片</button>
+    <button class="primary grow" bindtap="save" wx:if="{{!saved}}">保存记录</button>
+    <view class="primary grow" wx:else bindtap="home">返回首页</view>
+  </view>
+  <view class="note center">{{saved ? '已保存到本机训练记录' : '返回可继续修改，确认后请保存记录。'}}</view>
+  <canvas type="2d" id="poster" class="canvas"/>
+</view>

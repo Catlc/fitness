@@ -1,0 +1,6 @@
+<template name="choices">
+  <view class="filters">
+    <view class="chip {{!value ? 'selected' : ''}}" data-field="{{field}}" data-key="" bindtap="filter">{{all}}</view>
+    <view wx:for="{{choices}}" wx:key="key" class="chip {{value === item.key ? 'selected' : ''}}" data-field="{{field}}" data-key="{{item.key}}" bindtap="filter">{{item.label}}</view>
+  </view>
+</template>

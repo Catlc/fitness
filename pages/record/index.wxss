@@ -1,0 +1,15 @@
+.source { background: linear-gradient(120deg,#fff,#f1efff); }
+.entry { padding: 20rpx 24rpx; margin-top: 16rpx; border-radius: 28rpx; }
+.check { width: 50rpx; height: 50rpx; color: white; background: #6757e8; border-radius: 50%; margin-right: 8rpx; }
+.skipped .check { background: #e7edf5; color: #65768e; }
+.skipped .row { opacity: .63; }
+.thumb { width: 96rpx; height: 80rpx; border-radius: 17rpx; background: #ebf1fa; }
+.ename { font-size: 28rpx; font-weight: 600; }
+.inputs { margin: 15rpx 0 2rpx 70rpx; }
+.field { display: flex; align-items: center; padding: 0 16rpx; height: 70rpx; border-radius: 17rpx; background: #f3f6fa; color: #718097; font-size: 23rpx; }
+.field input { flex: 1; min-width: 0; color: #1d2940; text-align: center; font-size: 28rpx; }
+.duration { width: 190rpx; }
+.mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: flex-end; z-index: 10; background: rgba(26,38,59,.36); }
+.sheet { width: 100%; padding: 36rpx 30rpx calc(24rpx + env(safe-area-inset-bottom)); background: #f2f6fa; border-radius: 44rpx 44rpx 0 0; }
+.pick-list { height: 50vh; margin-top: 18rpx; }
+.pick-row { background: white; padding: 18rpx; margin-bottom: 14rpx; border-radius: 25rpx; }

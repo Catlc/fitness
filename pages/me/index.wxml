@@ -1,0 +1,46 @@
+<view class="screen top" wx:if="{{report}}">
+  <navigator class="head row" url="/pages/settings/index">
+    <view class="avatar center">{{avatar}}</view>
+    <view class="grow"><view class="muted">{{profile.name}}</view><view class="title">我的</view></view>
+    <view class="link">个人设置　›</view>
+  </navigator>
+  <view class="card">
+    <view class="between">
+      <view><view class="tag">训练报告{{report.example ? ' · 示例数据' : ''}}</view><view class="h2">{{report.label}}</view></view>
+      <view class="tiny">{{report.range}}</view>
+    </view>
+    <view class="segments section">
+      <view class="seg {{period === item.key ? 'selected' : ''}}" wx:for="{{periods}}" wx:key="key" data-period="{{item.key}}" bindtap="select">{{item.label}}</view>
+    </view>
+    <view class="between section metrics">
+      <view><view class="big">{{report.sessions}}</view>训练次数</view>
+      <view><view class="big">{{report.minutes}}</view>总时长（分钟）</view>
+      <view><view class="big freq">{{report.frequency}}</view>平均频率</view>
+    </view>
+    <view class="insight row section"><text class="tag">{{report.change}}</text><text class="tiny grow">{{report.insight}}</text></view>
+    <view class="between section"><text class="strong">训练趋势</text><text class="tiny">{{period === 'month' ? '按每 7 天汇总 · 分钟' : '训练时长 · 分钟'}}</text></view>
+    <view class="trend">
+      <view wx:for="{{report.bars}}" wx:key="label" class="barcol">
+        <text class="value">{{item.value || ''}}</text>
+        <view class="bar" style="height:{{item.height}}rpx"></view>
+        <view class="axis">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="between section"><text class="strong">部位分布</text><text class="tiny">{{report.example ? '按正式训练时长' : '按正式动作组数'}}</text></view>
+    <view class="row dist" wx:for="{{report.parts}}" wx:key="name">
+      <text>{{item.name}}</text><view class="track grow"><view class="fill" style="width:{{item.value}}%"></view></view><text>{{item.value}}%</text>
+    </view>
+    <view wx:if="{{!report.parts.length}}" class="muted section">暂无正式训练数据</view>
+    <view wx:if="{{report.example}}" class="note">以上是示例报告，保存第一张训练单后会切换为你的数据。</view>
+  </view>
+  <view class="card section">
+    <view class="between"><view class="strong">最近训练</view><navigator class="link" url="/pages/history/index">全部记录　›</navigator></view>
+    <view class="between" wx:if="{{last}}" data-id="{{last.id}}" bindtap="showRecord"><view>{{last.label}} · {{last.date}}</view><view class="muted">{{last.minutes}} 分钟　›</view></view>
+    <navigator class="muted" wx:else url="/pages/record/index">还没有训练记录，去记录　›</navigator>
+  </view>
+  <view class="card section menu">
+    <navigator class="between setting-line" url="/pages/settings/index"><text>常去健身房</text><text class="muted gym">{{profile.gym || '未设置'}}　›</text></navigator>
+    <navigator class="between setting-line" url="/pages/settings/index"><text>训练偏好</text><text class="muted">{{profile.split}}　›</text></navigator>
+    <view class="between setting-line" bindtap="favorites"><text>我的收藏</text><text class="muted">{{count}} 个　›</text></view>
+  </view>
+</view>

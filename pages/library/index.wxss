@@ -1,0 +1,7 @@
+.fav { background: white; border-radius: 44rpx; padding: 18rpx 24rpx; font-size: 25rpx; gap: 10rpx; color: #63728c; }
+.fav.on { color: #c74973; background: #fff1f6; }
+.fav image { width: 32rpx; height: 32rpx; }
+.search { padding: 22rpx 28rpx; border-radius: 28rpx; }
+.glass { width: 28rpx; height: 28rpx; border: 4rpx solid #92a0b5; border-radius: 50%; position: relative; margin-right: 9rpx; }
+.glass::after { content: ""; position: absolute; width: 14rpx; height: 4rpx; background: #92a0b5; transform: rotate(45deg); bottom: -5rpx; right: -11rpx; }
+.chip { padding-left: 18rpx; padding-right: 18rpx; }

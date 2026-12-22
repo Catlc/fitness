@@ -1,0 +1,10 @@
+<view class="screen">
+  <view class="stack">
+    <view wx:for="{{rows}}" wx:key="id" data-id="{{item.id}}" bindtap="showRecord" class="card">
+      <view class="between"><view class="strong">{{item.title}}训练</view><text class="muted">{{item.date}}　›</text></view>
+      <view class="pills"><text class="info">{{item.count}} 个动作</text><text class="info">{{item.sets}} 组</text><text class="info">{{item.minutes}} 分钟</text><text wx:if="{{item.cardio}}" class="info">有氧</text></view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!rows.length}}">还没有保存过训练单</view>
+  <navigator class="primary section" url="/pages/record/index">记录一次训练</navigator>
+</view>

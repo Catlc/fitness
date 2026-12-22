@@ -1,0 +1,18 @@
+<template name="cards">
+  <view class="{{compact ? 'stack' : 'grid'}}">
+    <view class="card motion" wx:for="{{rows}}" wx:key="id" data-id="{{item.id}}" bindtap="showDetail" hover-class="press">
+      <view class="preview">
+        <image src="{{item.image}}" mode="aspectFit" lazy-load/>
+        <text class="badge">{{item.phase === 'stretch' ? item.modeLabel + '示意' : item.id === 'full-plank' ? '姿势示意' : '循环示意'}}</text>
+      </view>
+      <view class="motion-copy">
+        <view class="motion-name">{{item.name}}</view>
+        <view class="tiny">{{library ? item.muscles : item.target}}</view>
+        <view class="tag">{{item.phase === 'stretch' ? (library ? item.target : item.muscles) : item.equipment}}</view>
+      </view>
+      <view wx:if="{{library}}" class="heart center" catchtap="favorite" data-key="{{item.key}}" aria-label="{{item.favorite ? '取消收藏' : '收藏'}}{{item.name}}">
+        <image src="/assets/heart{{item.favorite ? '-on' : ''}}.png"/>
+      </view>
+    </view>
+  </view>
+</template>
