@@ -1,0 +1,32 @@
+<view class="screen top" wx:if="{{plan}}">
+  <view class="between head">
+    <view><view class="muted">{{greeting}}，{{profile.name}}</view><view class="title">练什么</view></view>
+    <navigator class="avatar center" url="/pages/settings/index" aria-label="个人设置">{{avatar}}</navigator>
+  </view>
+  <view class="card hero">
+    <image class="muscle" src="/assets/part-{{part}}.png" mode="aspectFit"/>
+    <view class="tag">训练前 · 今日推荐</view>
+    <view class="hero-title">{{plan.title}}</view>
+    <view class="reason">{{plan.reason}}</view>
+    <view class="between stats"><text>热身 {{plan.groups[0].rows.length}} 个</text><text>正式 {{plan.items.length}} 个</text><text>约 {{plan.time}} 分钟</text></view>
+    <navigator class="primary" url="/pages/plan/index" hover-class="press">查看训练建议　›</navigator>
+  </view>
+  <navigator class="card row section" url="/pages/record/index" hover-class="press">
+    <view class="plus center">＋</view>
+    <view class="grow"><view class="tag">训练后</view><view class="strong">刚练完？记录这次训练</view><view class="muted">带入今天的推荐，只改有变化的部分</view></view>
+    <view class="arrow">›</view>
+  </navigator>
+  <view class="card section" wx:if="{{last}}">
+    <view class="between">
+      <view data-id="{{last.id}}" bindtap="showRecord"><view class="muted">上次训练</view><view class="strong">{{last.label}} · {{last.date}}</view></view>
+      <navigator class="link" url="/pages/history/index">查看记录　›</navigator>
+    </view>
+    <view class="pills" data-id="{{last.id}}" bindtap="showRecord">
+      <text class="info">{{last.items.length}} 个动作</text><text class="info">{{last.sets}} 组</text><text class="info">{{last.minutes}} 分钟</text>
+    </view>
+  </view>
+  <navigator wx:else class="card section" url="/pages/me/index" open-type="switchTab">
+    <view class="between"><view class="strong">训练报告</view><view class="link">查看示例　›</view></view>
+    <view class="muted">保存第一张训练单后，这里会显示上次训练。</view>
+  </navigator>
+</view>

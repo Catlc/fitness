@@ -1,0 +1,72 @@
+<import src="../../lib/filters.wxml"/>
+<page-meta page-style="{{picker ? 'overflow:hidden;' : ''}}"/>
+<view class="screen">
+  <view class="source between card">
+    <view><view class="tag">已自动带入</view><view class="strong">今天的{{label}}训练建议</view></view>
+    <view class="pill" bindtap="source">更换来源</view>
+  </view>
+  <view class="note">取消没做的动作，按实际情况修改重量、次数和组数。拉伸只勾选做过的动作。</view>
+  <view wx:for="{{groups}}" wx:key="key" wx:for-item="group" wx:for-index="gi">
+    <view class="heading between">
+      <view class="strong">{{group.label}} <text class="muted">{{group.count}} / {{group.rows.length}}</text></view>
+      <view class="pill" wx:if="{{group.key !== 'warmup'}}" data-phase="{{group.key}}" bindtap="openPicker">＋ 添加{{group.key === 'stretch' ? '拉伸' : '动作'}}</view>
+    </view>
+    <view class="entry card {{row.done ? '' : 'skipped'}}" wx:for="{{group.rows}}" wx:key="id" wx:for-item="row" wx:for-index="ri">
+      <view class="between">
+        <view class="check center" data-group="{{gi}}" data-index="{{ri}}" bindtap="toggle" aria-label="{{row.done ? '取消' : '完成'}}{{row.name}}">{{row.done ? '✓' : '＋'}}</view>
+        <view class="row grow" bindtap="showDetail" data-id="{{row.id}}">
+          <image class="thumb" src="{{row.image}}" mode="aspectFit"/>
+          <view class="grow"><view class="ename">{{row.name}}</view><view class="tiny">{{row.note}}</view></view>
+        </view>
+        <view class="tiny" wx:if="{{!row.done}}">未做</view>
+        <view class="arrow" bindtap="showDetail" data-id="{{row.id}}">›</view>
+      </view>
+      <view class="row inputs" wx:if="{{row.done}}">
+        <view class="field grow" wx:if="{{group.key === 'formal'}}">
+          <input type="digit" maxlength="6" placeholder="自重" value="{{row.weight}}" data-group="{{gi}}" data-index="{{ri}}" data-field="weight" bindinput="edit" aria-label="{{row.name}}重量"/>
+          <text>kg</text>
+        </view>
+        <view class="field grow">
+          <input type="number" maxlength="4" value="{{row.reps}}" data-group="{{gi}}" data-index="{{ri}}" data-field="reps" bindinput="edit" aria-label="{{row.name}}{{row.unit}}"/>
+          <text>{{row.unit}}{{row.sides === 2 ? '/侧' : ''}}</text>
+        </view>
+        <view class="field grow">
+          <input type="number" maxlength="3" value="{{row.sets}}" data-group="{{gi}}" data-index="{{ri}}" data-field="sets" bindinput="edit" aria-label="{{row.name}}组数"/>
+          <text>组</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="card section">
+    <view class="between"><view class="strong">练后有氧</view><view class="pill" bindtap="toggleCardio">{{cardio.done ? '✓ 已完成' : '＋ 本次未做'}}</view></view>
+    <view class="cardio" wx:if="{{cardio.done}}">
+      <view class="between setting-line"><text class="muted">类型</text><picker range="{{types}}" value="{{typeIndex}}" data-options="types" data-field="type" bindchange="pickCardio">{{cardio.type}}　⌄</picker></view>
+      <view class="between setting-line"><text class="muted">强度</text><picker range="{{intensities}}" value="{{intensityIndex}}" data-options="intensities" data-field="intensity" bindchange="pickCardio">{{cardio.intensity}}　⌄</picker></view>
+      <view class="between setting-line"><text class="muted">时长</text><view class="field duration"><input type="number" maxlength="4" value="{{cardio.minutes}}" bindinput="cardioTime" aria-label="有氧分钟"/>分钟</view></view>
+    </view>
+  </view>
+  <view class="card between section">
+    <view><view class="strong">训练总时长</view><view class="tiny">包含有氧，可按实际修改估算值</view></view>
+    <view class="field duration"><input type="number" maxlength="4" value="{{minutes}}" bindinput="time" aria-label="训练总时长"/>分钟</view>
+  </view>
+  <button class="primary section" bindtap="preview">生成本次训练单</button>
+  <view class="note center">确认并保存后，训练单才会计入报告。</view>
+</view>
+<view wx:if="{{picker}}" class="mask" catchtap="closePicker">
+  <view class="sheet" catchtap="noop">
+    <view class="between"><view class="h2">添加{{picker.phase === 'stretch' ? '拉伸' : '正式动作'}}</view><view class="pill" bindtap="closePicker">关闭</view></view>
+    <block wx:if="{{picker.phase === 'stretch'}}">
+      <template is="choices" data="{{choices: stretchParts, field:'part', value:picker.part, all:'全部部位'}}"/>
+      <template is="choices" data="{{choices: stretchModes, field:'mode', value:picker.mode, all:'全部人数'}}"/>
+    </block>
+    <scroll-view scroll-y class="pick-list">
+      <view class="pick-row between" wx:for="{{picker.rows}}" wx:key="id">
+        <view class="row grow" bindtap="showDetail" data-id="{{item.id}}">
+          <image class="thumb" src="{{item.image}}" mode="aspectFit"/><view class="grow"><view class="ename">{{item.name}}</view><view class="tiny">{{item.note}}</view></view>
+        </view>
+        <view class="pill" bindtap="add" data-id="{{item.id}}">＋ 添加</view>
+      </view>
+      <view class="empty" wx:if="{{!picker.rows.length}}">暂无双人拉伸，可切换至单人。</view>
+    </scroll-view>
+  </view>
+</view>

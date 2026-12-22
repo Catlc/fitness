@@ -1,0 +1,4 @@
+.body { padding: 16rpx 0; text-align: center; color: #64748b; font-size: 25rpx; border: 3rpx solid white; }
+.body image { width: 84rpx; height: 84rpx; margin: 0 auto 6rpx; opacity: .55; }
+.body.active { color: #6757e8; background: #eeecff; border-color: #9186f1; font-weight: 650; }
+.active image { opacity: 1; }

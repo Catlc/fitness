@@ -1,0 +1,27 @@
+<view class="screen" wx:if="{{action}}">
+  <view class="stage">
+    <image src="{{action.image}}" mode="aspectFit"/>
+    <view class="badge">动作示意 · 仅供参考</view>
+  </view>
+  <view class="tag section">{{action.note}}</view>
+  <view class="between">
+    <view class="name">{{action.name}}</view>
+    <view class="like center" bindtap="toggle" aria-label="{{favorite ? '取消收藏' : '收藏动作'}}"><image src="/assets/heart{{favorite ? '-on' : ''}}.png"/></view>
+  </view>
+  <view class="muted">{{action.muscles}}</view>
+  <view class="card section"><view class="tag">动作要点</view><view class="cue">{{action.cue}}</view></view>
+  <view class="row section">
+    <view class="card grow"><view class="muted">建议</view><view class="num">{{action.target}}</view></view>
+    <view class="card grow" wx:if="{{action.phase === 'stretch'}}"><view class="muted">方式</view><view class="num">{{action.mode === 'partner' ? '双人辅助' : '单人自主'}}</view></view>
+    <view class="card grow" wx:else><view class="muted">参考重量</view><view class="num">{{action.weight ? action.weight + ' kg' : '自重 / 轻重量'}}</view></view>
+  </view>
+  <block wx:if="{{action.phase === 'stretch'}}">
+    <view class="card section">
+      <view class="tag">拉伸步骤</view>
+      <view class="step row" wx:for="{{action.steps}}" wx:key="*this"><text class="purple">{{index+1}}</text><view class="grow">{{item}}</view></view>
+    </view>
+    <view class="card section partner" wx:if="{{action.partnerTip}}"><view class="strong">搭档怎么配合</view>{{action.partnerTip}}</view>
+    <view class="note">只到轻微牵拉感，不弹震、不憋气。疼痛、麻木时立即停止。</view>
+  </block>
+  <view wx:else class="note">重量为计划示例，请从能稳定控制的轻重量开始。出现疼痛时立即停止。</view>
+</view>

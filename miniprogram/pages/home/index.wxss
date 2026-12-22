@@ -1,0 +1,7 @@
+.hero { padding: 40rpx; position: relative; border-radius: 48rpx; background: radial-gradient(circle at 85% 18%, #dedbff, transparent 32%), linear-gradient(135deg, white, #f4f2ff 64%, #e6f5ff); box-shadow: 0 20rpx 50rpx rgba(52,78,111,.1); }
+.muscle { position: absolute; top: 50rpx; right: 28rpx; width: 160rpx; height: 165rpx; }
+.hero-title { font-size: 49rpx; margin: 10rpx 0; font-weight: 780; letter-spacing: -1rpx; }
+.reason { width: 71%; min-height: 72rpx; color: #65768a; font-size: 25rpx; }
+.stats { margin: 35rpx 0 26rpx; color: #576885; font-size: 25rpx; }
+.plus { width: 88rpx; height: 88rpx; background: #f0eefe; color: #6757e8; border-radius: 27rpx; font-size: 48rpx; }
+.strong { margin: 5rpx 0; }

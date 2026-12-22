@@ -1,0 +1,25 @@
+<import src="../../lib/cards.wxml"/>
+<view class="screen" wx:if="{{plan}}">
+  <view class="row">
+    <view class="card grow body {{part === item.key ? 'active' : ''}}" wx:for="{{parts}}" wx:key="key" data-key="{{item.key}}" data-field="part" bindtap="choose">
+      <image src="/assets/part-{{item.key}}.png"/>{{item.label}}
+    </view>
+  </view>
+  <view class="card between section">
+    <view class="grow"><view class="tiny">今日训练建议</view><view class="strong">{{plan.label}} · {{plan.items.length}} 个正式动作</view></view>
+    <view class="purple"><text class="h2">{{plan.time}}</text> 分钟</view>
+  </view>
+  <block wx:for="{{plan.groups}}" wx:key="key" wx:for-item="group">
+    <view class="between heading">
+      <view><view class="tiny">{{group.hint}}</view><view class="h2">{{group.label}}</view></view>
+      <view class="segments small" wx:if="{{group.key === 'stretch'}}">
+        <view class="seg {{mode === item.key ? 'selected' : ''}}" wx:for="{{stretchModes}}" wx:key="key" data-key="{{item.key}}" data-field="mode" bindtap="choose">{{item.label}}</view>
+      </view>
+      <text class="muted" wx:else>{{group.rows.length}} 个</text>
+    </view>
+    <template is="cards" data="{{rows: group.rows, compact: group.key !== 'formal', library: false}}"/>
+  </block>
+  <view class="note">{{plan.fallback ? '腿臀目前提供单人动作。' : ''}}轻柔牵拉，出现疼痛就停止。双人动作由练习者控制幅度。</view>
+  <view class="note">不用逐组打卡，练完后再记录即可。</view>
+  <navigator class="primary" url="/pages/record/index">练完了，记录这次训练</navigator>
+</view>

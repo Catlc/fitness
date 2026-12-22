@@ -1,0 +1,8 @@
+.poster { background: linear-gradient(145deg,#e1f5ff,#efedff); padding: 40rpx 25rpx; }
+.poster > .tag, .poster > .muted, .headline { margin-left: 10rpx; }
+.headline { font-size: 49rpx; font-weight: 760; margin-top: 14rpx; margin-bottom: 6rpx; }
+.paper { padding: 30rpx 24rpx; background: #fff; border-radius: 30rpx; margin-top: 32rpx; }
+.line { font-size: 25rpx; margin-top: 18rpx; }
+.group + .group { border-top: 1px dashed #dbe2ee; padding-top: 28rpx; margin-top: 28rpx; }
+.row > .grow { width: 0; }
+.canvas { position: fixed; top: 0; left: -2000px; width: 375px; height: 600px; pointer-events: none; }

@@ -1,0 +1,9 @@
+<view class="screen">
+  <view class="card">
+    <view class="between setting-line"><text>昵称</text><input value="{{name}}" maxlength="16" data-field="name" bindinput="edit" placeholder="填写昵称" style="text-align:right"/></view>
+    <view class="between setting-line"><text>常去健身房</text><input value="{{gym}}" maxlength="24" data-field="gym" bindinput="edit" placeholder="选填" style="text-align:right"/></view>
+    <view class="between setting-line"><text>训练偏好</text><picker range="{{splits}}" value="{{selected}}" bindchange="choose">{{splits[selected]}}　⌄</picker></view>
+  </view>
+  <view class="note">设置仅保存在本机。当前训练建议使用预设计划，可在训练建议页自行切换训练部位。</view>
+  <button class="primary" bindtap="save">保存设置</button>
+</view>
