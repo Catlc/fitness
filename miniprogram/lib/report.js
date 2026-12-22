@@ -23,8 +23,8 @@ function chart(data) {
   }))
   return { ...data, bars }
 }
+function example(period) { return chart({...examples[period], example:true}) }
 function report(records,period,now=new Date()) {
-  if (!records.length) return chart({...examples[period], example:true})
   const [start,end] = interval(period,now)
   const [previous] = interval(period,new Date(start.getTime()-1))
   const sessions = records.filter(s => s.time >= start && s.time < end)
@@ -67,4 +67,4 @@ function report(records,period,now=new Date()) {
     parts, trend, trendLabels:labels, example:false
   })
 }
-module.exports = { periods, report, interval }
+module.exports = { periods, report, example, interval }

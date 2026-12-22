@@ -5,8 +5,7 @@ Page({
   data:{
     groups:[], cardio:{}, picker:null, minutes:0, typeIndex:0, intensityIndex:1,
     stretchParts:training.stretchParts, stretchModes:training.stretchModes,
-    types:['坡度走','椭圆机','动感单车','慢跑','划船机'],
-    intensities:['低强度','中低强度','中等强度','高强度间歇']
+    types:training.types, intensities:training.intensities
   },
   onLoad() {
     this.sessionId = String(Date.now())

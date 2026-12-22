@@ -34,6 +34,8 @@ global.getApp = () => app
 global.wx = {
   getStorageSync:key => db.has(key) ? structuredClone(db.get(key)) : '',
   setStorageSync:(key,value) => db.set(key,structuredClone(value)),
+  removeStorageSync:key => db.delete(key),
+  getStorageInfoSync:() => ({currentSize:12,limitSize:10240,keys:[...db.keys()]}),
   showToast(){},navigateBack(){},switchTab(){},navigateTo(){}
 }
 global.Page = config => { definition = config }
@@ -81,7 +83,16 @@ assert.equal(train.library.length,25)
 const home = page('home')
 home.check('今天建议练胸肩')
 const me = page('me')
+me.check('查看示例')
+assert.equal(me.data.report.sessions,0)
+me.toggleExample()
 me.check('示例数据')
+me.toggleExample()
+assert.equal(me.data.report.example,false)
+me.check('本地数据与备份')
+const storage = page('storage')
+storage.check('12 KB')
+assert.equal(storage.data.usage.sessions,0)
 const plan = page('plan')
 for (const {key} of train.parts) {
   plan.choose(event({field:'part',key}))
@@ -160,6 +171,57 @@ settings.edit(event({field:'name'},'小李'))
 settings.save()
 settings.check('小李')
 assert.equal(store.profile().name,'小李')
+storage.onShow()
+storage.check('从备份恢复')
+assert.equal(storage.data.usage.sessions,1)
+let json, modal
+wx.showActionSheet = opts => opts.success({tapIndex:0})
+wx.setClipboardData = ({data}) => { json = data }
+wx.showModal = opts => { modal = opts }
+storage.exportData()
+assert.equal(JSON.parse(json).history.length,1)
+wx.getClipboardData = opts => opts.success({data:json})
+storage.importData()
+assert.match(modal.content,/跳过 1 条/)
+modal.success({confirm:false})
+assert.equal(store.history().length,1)
+storage.confirmRestore('bad json')
+assert.equal(modal.title,'无法恢复')
+db.clear()
+storage.confirmRestore(json)
+modal.success({confirm:true})
+assert.equal(modal.title,'恢复完成')
+assert.equal(store.history()[0].minutes,68)
+page('result',{id:rec.sessionId}).check('35 秒/侧')
+me.onShow()
+assert.ok(me.data.report.parts.length)
+assert.equal(store.profile().name,'小李')
+assert.equal(storage.data.usage.sessions,1)
+// 检查真实文件接口的调用顺序，所有文件均在内存中模拟。
+let fileData, unlinked = false
+wx.env = {USER_DATA_PATH:'wxfile://usr'}
+wx.getFileSystemManager = () => ({
+  writeFileSync(filePath,data) { fileData = data },
+  unlink(options) { unlinked = true },
+  readFile(options) { options.success({data:fileData}); options.complete() }
+})
+wx.shareFileMessage = opts => {
+  assert.match(opts.fileName,/\.json$/)
+  assert.equal(unlinked,false)
+  opts.complete()
+}
+storage.exportData()
+assert.equal(unlinked,true)
+assert.equal(JSON.parse(fileData).history[0].minutes,68)
+wx.chooseMessageFile = opts => opts.success({tempFiles:[{path:'wxfile://tmp/test.json',size:fileData.length}]})
+storage.importData()
+assert.match(modal.content,/跳过 1 条/)
+assert.equal(storage.data.busy,false)
+modal.success({confirm:true})
+assert.equal(store.history().length,1)
+wx.getStorageInfoSync = () => ({currentSize:9000,limitSize:10240})
+storage.onShow()
+storage.check('存储空间快满了')
 const times = [new Date(2024,11,31,23),new Date(2025,0,1),new Date(2025,0,6)]
 const sample = times.map(d=>({time:d.getTime(),items:[],minutes:15}))
 assert.equal(report(sample,'week',times[1]).sessions,2)

@@ -4,7 +4,7 @@ const sharePoster = require('../../lib/poster')
 Page({
   data:{ session:null, groups:[], saved:false },
   onLoad({id}) {
-    const session = id ? store.history().find(s => s.id === id) : getApp().globalData.preview
+    const session = id ? store.findSession(id) : getApp().globalData.preview
     if (!session) return wx.navigateBack()
     this.setData({session, groups:summarize(session), saved:!!id})
   },

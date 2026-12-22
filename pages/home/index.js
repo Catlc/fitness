@@ -8,7 +8,7 @@ Page({
     const profile = store.profile()
     const hour = new Date().getHours()
     const greeting = hour < 6 ? '你好' : hour < 12 ? '上午好' : hour < 18 ? '下午好' : '晚上好'
-    const last = store.history()[0] || null
+    const last = store.history(0,1)[0] || null
     this.setData({ plan, part, greeting, profile, avatar:Array.from(profile.name)[0], last })
   },
   showRecord:store.showRecord

@@ -1,0 +1,10 @@
+.meter { background: linear-gradient(130deg, #fff 20%, #f0efff 76%, #e8f6ff); }
+.number { margin: 30rpx 0 18rpx; font-size: 54rpx; font-weight: 740; line-height: 1.2; }
+.number .muted { font-size: 28rpx; font-weight: 500; }
+.track { background: #dfe4f2; height: 16rpx; border-radius: 16rpx; overflow: hidden; }
+.fill { background: linear-gradient(90deg, #6757e8, #4fb8f3); height: 100%; border-radius: 16rpx; }
+.high { background: #d67c34; }
+.count { margin-left: 10rpx; color: #283952; font-weight: 650; }
+.security { margin-top: 20rpx; text-align: center; font-size: 22rpx; }
+.warning { color: #984d1c; padding: 18rpx; margin-top: 22rpx; background: #fff6ea; border-radius: 16rpx; font-size: 24rpx; }
+button.restore { width: 100%; color: #6757e8; background: #efedff; font-size: 28rpx; font-weight: 650; border-radius: 25rpx; padding: 24rpx; }

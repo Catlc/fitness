@@ -26,7 +26,7 @@
     </view>
   </view>
   <navigator wx:else class="card section" url="/pages/me/index" open-type="switchTab">
-    <view class="between"><view class="strong">训练报告</view><view class="link">查看示例　›</view></view>
+    <view class="between"><view class="strong">训练报告</view><view class="link">查看报告　›</view></view>
     <view class="muted">保存第一张训练单后，这里会显示上次训练。</view>
   </navigator>
 </view>

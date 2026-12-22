@@ -31,7 +31,10 @@
       <text>{{item.name}}</text><view class="track grow"><view class="fill" style="width:{{item.value}}%"></view></view><text>{{item.value}}%</text>
     </view>
     <view wx:if="{{!report.parts.length}}" class="muted section">暂无正式训练数据</view>
-    <view wx:if="{{report.example}}" class="note">以上是示例报告，保存第一张训练单后会切换为你的数据。</view>
+    <view wx:if="{{!last}}" class="between section">
+      <text class="tiny">{{report.example ? '示例数据不会计入训练记录' : '保存训练单后更新报告'}}</text>
+      <view class="pill" bindtap="toggleExample">{{report.example ? '返回我的报告' : '查看示例'}}</view>
+    </view>
   </view>
   <view class="card section">
     <view class="between"><view class="strong">最近训练</view><navigator class="link" url="/pages/history/index">全部记录　›</navigator></view>
@@ -42,5 +45,6 @@
     <navigator class="between setting-line" url="/pages/settings/index"><text>常去健身房</text><text class="muted gym">{{profile.gym || '未设置'}}　›</text></navigator>
     <navigator class="between setting-line" url="/pages/settings/index"><text>训练偏好</text><text class="muted">{{profile.split}}　›</text></navigator>
     <view class="between setting-line" bindtap="favorites"><text>我的收藏</text><text class="muted">{{count}} 个　›</text></view>
+    <navigator class="between setting-line" url="/pages/storage/index"><text>本地数据与备份</text><text class="muted">查看用量　›</text></navigator>
   </view>
 </view>

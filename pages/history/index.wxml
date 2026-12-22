@@ -5,6 +5,11 @@
       <view class="pills"><text class="info">{{item.count}} 个动作</text><text class="info">{{item.sets}} 组</text><text class="info">{{item.minutes}} 分钟</text><text wx:if="{{item.cardio}}" class="info">有氧</text></view>
     </view>
   </view>
+  <view class="between section" wx:if="{{page || more}}">
+    <button class="pill" disabled="{{!page}}" bindtap="previous">上一页</button>
+    <text class="muted">第 {{page+1}} 页</text>
+    <button class="pill" disabled="{{!more}}" bindtap="next">下一页</button>
+  </view>
   <view class="empty" wx:if="{{!rows.length}}">还没有保存过训练单</view>
   <navigator class="primary section" url="/pages/record/index">记录一次训练</navigator>
 </view>

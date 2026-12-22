@@ -1,6 +1,7 @@
 const store = require('../../lib/store')
+const { splits } = require('../../lib/training')
 Page({
-  data:{ splits:['全身训练','上下肢二分化','推拉腿三分化','四分化','自定义'], selected:0 },
+  data:{ splits, selected:0 },
   onLoad() {
     const profile = store.profile()
     this.setData({ ...profile, selected:this.data.splits.indexOf(profile.split) })

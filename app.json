@@ -8,7 +8,8 @@
     "pages/record/index",
     "pages/result/index",
     "pages/history/index",
-    "pages/settings/index"
+    "pages/settings/index",
+    "pages/storage/index"
   ],
   "window": {
     "navigationBarTitleText": "练什么",
