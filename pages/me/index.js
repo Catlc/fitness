@@ -1,8 +1,10 @@
 const store = require('../../lib/store')
+const syncTab = require('../../lib/sync-tab')
 const { periods, report, example, interval } = require('../../lib/report')
 Page({
   data:{ periods, period:'week', report:null },
   onShow() {
+    syncTab(this)
     const profile = store.profile()
     this.setData({ profile, avatar:Array.from(profile.name)[0], count:store.favorites().length, last:store.history(0,1)[0] || null })
     this.refresh(this.data.period,false)

@@ -101,14 +101,14 @@ Page({
     }
     wx.showModal({
       title:'合并到本机？',
-      content:'新增 '+counts.newRows+' 次训练、'+counts.newFavorites+' 个收藏。跳过 '+counts.skipped+' 条重复记录，个人设置仅补充缺失项。',
+      content:'新增 '+counts.newRows+' 次训练、'+counts.newFavorites+' 个收藏、'+counts.newProgress+' 条进展记录。跳过 '+counts.skipped+' 条重复训练，已有进展和设置会保留。',
       confirmText:'确认合并',
       success:({confirm}) => {
         if (!confirm) return
         try {
           const added = local.merge(data)
           this.refresh()
-          message('恢复完成','已新增 '+added+' 次训练。')
+          message('恢复完成','已新增 '+added+' 次训练、'+counts.newProgress+' 条进展记录。')
         } catch (err) {
           message('恢复失败','本机原有数据已保留。请检查可用空间后重试。')
         }

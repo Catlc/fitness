@@ -1,4 +1,4 @@
-<view class="screen top" wx:if="{{plan}}">
+<view class="screen top tab-screen" wx:if="{{plan}}">
   <view class="between head">
     <view><view class="muted">{{greeting}}，{{profile.name}}</view><view class="title">练什么</view></view>
     <navigator class="avatar center" url="/pages/settings/index" aria-label="个人设置">{{avatar}}</navigator>

@@ -5,7 +5,7 @@
       <view class="tag">仅保存在本机</view>
     </view>
     <view class="number">{{usage.used}} <text class="muted">/ {{usage.limit}}</text></view>
-    <view class="track"><view class="fill {{usage.high ? 'high' : ''}}" style="width:{{usage.percent}}%"></view></view>
+    <view class="track"><view class="fill {{usage.high ? 'high' : ''}}" style="{{'width:' + usage.percent + '%'}}"></view></view>
     <view class="between section">
       <view class="muted">训练记录 <text class="count">{{usage.sessions}} 次</text></view>
       <view class="muted">动作收藏 <text class="count">{{usage.favorites}} 个</text></view>
@@ -19,13 +19,13 @@
   </view>
   <view class="card section">
     <view class="strong">备份数据</view>
-    <view class="note">备份包含个人设置、收藏和已保存的训练记录。换手机或清除小程序数据前，请把备份另存到安全位置。</view>
+    <view class="note">备份包含体测、手动成绩、目标、个人设置、收藏和训练记录。换手机或清除小程序数据前，请把备份另存到安全位置。</view>
     <button class="primary" disabled="{{busy}}" bindtap="exportData">导出备份</button>
     <view class="muted security">备份是明文文件，请只保存或发送给自己。</view>
   </view>
   <view class="card section">
     <view class="strong">恢复数据</view>
-    <view class="note">从备份添加缺少的训练和收藏。已有训练和设置会保留，导入前可查看数量。</view>
+    <view class="note">从备份添加缺少的训练、进展和收藏。已有记录和设置会保留，导入前可查看数量。</view>
     <button class="restore" disabled="{{busy}}" bindtap="importData">从备份恢复</button>
   </view>
   <view class="note">本机用量来自微信小程序缓存统计。训练记录按月保存，切换微信账号或小程序 AppID 后需重新导入备份。</view>

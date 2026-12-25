@@ -1,0 +1,25 @@
+.action { color: white; background: #6757e8; padding: 16rpx 27rpx; border-radius: 36rpx; }
+.hero { padding: 38rpx; position: relative; background: radial-gradient(circle at 85% 20%,#dedaff,transparent 37%),linear-gradient(135deg,white,#f3f2ff 73%,#e9f7ff); }
+.hero .h2 { margin: 12rpx 0; }
+.art { position: absolute; width: 166rpx; height: 166rpx; right: 32rpx; top: 38rpx; }
+.intro { max-width: 69%; min-height: 78rpx; line-height: 1.65; }
+.metric-grid { display: flex; gap: 9rpx; }
+.metric { flex: 1; min-width: 0; padding: 20rpx 0; text-align: center; border-radius: 22rpx; background: #f3f6fa; font-size: 22rpx; color: #68788f; }
+.reading { margin-top: 6rpx; font-weight: 700; font-size: 30rpx; color: #253657; }
+.reading text { font-size: 20rpx; font-weight: 500; }
+.picked { background: linear-gradient(145deg,#8474ff,#5f4edd); }
+.picked, .picked .reading { color: white; }
+.chart { position: relative; width: 552rpx; height: 128rpx; margin: 62rpx auto 0; background: linear-gradient(180deg,transparent 35%,#eff2fc 36%,transparent 37%,transparent 72%,#eff2fc 73%,transparent 74%); }
+.point, .line, .dot, .point-value { position: absolute; }
+.line { height: 5rpx; top: -2rpx; background: #9185ee; transform-origin: left center; }
+.dot { width: 17rpx; height: 17rpx; left: -8rpx; top: -8rpx; border-radius: 50%; border: 4rpx solid #6757e8; background: white; }
+.point-value { font-size: 20rpx; text-align: center; width: 100rpx; left: -50rpx; top: -42rpx; color: #6153cb; }
+.list { padding-top: 6rpx; padding-bottom: 6rpx; }
+.list .setting-line { padding: 23rpx 0; gap: 16rpx; }
+.wrap { word-break: break-all; }
+.score { font-size: 29rpx; color: #6757e8; font-weight: 670; }
+.score text { color: #68788f; font-size: 23rpx; font-weight: 500; }
+.number { color: #1d2940; font-size: 50rpx; font-weight: 750; }
+.done { color: #19816b; background: #e3f8f1; }
+.track { margin-top: 22rpx; border-radius: 10rpx; background: #ecf0f7; overflow: hidden; }
+.fill { height: 16rpx; border-radius: 10rpx; background: linear-gradient(to right,#6757e8,#55b5ec); }

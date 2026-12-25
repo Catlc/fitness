@@ -1,0 +1,5 @@
+.card { padding-top: 6rpx; padding-bottom: 6rpx; }
+.card picker + .setting-line { border-top: 1px solid #edf1f6; }
+.setting-line input { text-align: right; color: #283855; }
+.unit { min-width: 46rpx; }
+button.remove { width: 100%; margin: 28rpx 0 0; padding: 16rpx; color: #c64463; font-size: 26rpx; }

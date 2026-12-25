@@ -1,0 +1,105 @@
+<view class="screen top tab-screen">
+  <view class="head between">
+    <view class="title">我的进展</view>
+    <view class="pill action" bindtap="edit" hover-class="press">＋ {{section.add}}</view>
+  </view>
+  <view class="segments">
+    <view wx:for="{{sections}}" wx:key="key" class="seg {{item.key === section.key ? 'selected' : ''}}" bindtap="select" data-index="{{index}}">{{item.label}}</view>
+  </view>
+
+  <block wx:if="{{section.key === 'body'}}">
+    <view class="card hero section" wx:if="{{!rows.length}}">
+      <image class="art" src="/assets/scale.png" mode="aspectFit"/>
+      <view class="tag">身体数据</view>
+      <view class="h2">记下第一次体测</view>
+      <view class="muted intro">体重、体脂率、骨骼肌量、腰围，测了哪项就记哪项。</view>
+      <button class="primary section" bindtap="edit">记录体测</button>
+    </view>
+    <block wx:else>
+      <view class="card section">
+        <view class="between">
+          <view class="strong">体测趋势</view>
+          <view class="tiny" wx:if="{{chart}}">{{chart.date}}</view>
+        </view>
+        <view class="metric-grid section">
+          <view wx:for="{{summary}}" wx:key="key" class="metric {{metric === item.key ? 'picked' : ''}}" data-key="{{item.key}}" bindtap="chooseMetric">
+            <view>{{item.label}}</view><view class="reading">{{item.value}}<text wx:if="{{item.value !== '—'}}"> {{item.unit}}</text></view>
+          </view>
+        </view>
+        <block wx:if="{{chart}}">
+          <view class="between section"><view class="tag">{{chart.label}} · {{chart.change}}</view><text class="tiny">最近 {{chart.points.length}} 次</text></view>
+          <block wx:if="{{chart.points.length > 1}}">
+            <view class="chart">
+              <view class="point" wx:for="{{chart.points}}" wx:key="date" style="{{item.style}}">
+                <view wx:if="{{item.line}}" class="line" style="{{item.line}}"></view>
+                <view class="dot"></view>
+                <text class="point-value">{{item.value}}</text>
+              </view>
+            </view>
+            <view class="between tiny"><text>{{chart.points[0].date}}</text><text>{{chart.date}}</text></view>
+          </block>
+          <view wx:else class="note">下次记录{{chart.label}}后，这里会显示变化曲线。</view>
+        </block>
+        <view wx:else class="empty">还没有这项数据</view>
+      </view>
+    </block>
+  </block>
+
+  <block wx:elif="{{section.key === 'pr'}}">
+    <view class="card hero section" wx:if="{{!best.length}}">
+      <image class="art" src="/assets/trophy.png" mode="aspectFit"/>
+      <view class="tag">个人最佳成绩</view>
+      <view class="h2">留下第一个 PR</view>
+      <view class="muted intro">保存训练单后自动更新，也可以补记之前的重量纪录。</view>
+      <button class="primary section" bindtap="edit">手动记 PR</button>
+    </view>
+    <block wx:else>
+      <view class="card hero section">
+        <image class="art" src="/assets/trophy.png" mode="aspectFit"/>
+        <view class="tag">个人最佳成绩</view>
+        <view class="h2">{{best.length}} 项纪录</view>
+        <view class="muted intro">取单组最大重量，重量相同时取最多次数。自重和计时动作单独比较。</view>
+      </view>
+      <view class="card section list">
+        <view class="between setting-line" wx:for="{{best}}" wx:key="key" data-id="{{item.session || ''}}" data-index="{{item.index}}" bindtap="showBest">
+          <view class="grow">
+            <view class="strong wrap">{{item.name}}</view>
+            <view class="tiny">{{item.date}} · {{item.session ? '训练单' : '手动记录'}}</view>
+          </view>
+          <view class="score">{{item.value}} {{item.unit}}<text wx:if="{{item.reps}}"> × {{item.reps}} 次</text></view>
+          <view class="muted">›</view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <block wx:else>
+    <view class="card hero section" wx:if="{{!goals.length}}">
+      <image class="art" src="/assets/target.png" mode="aspectFit"/>
+      <view class="tag">我的目标</view>
+      <view class="h2">设一个小目标</view>
+      <view class="muted intro">从每周练几次开始，或为体测和动作重量设定目标。</view>
+      <button class="primary section" bindtap="edit">设置目标</button>
+    </view>
+    <view class="card section" wx:for="{{goals}}" wx:key="id" data-index="{{index}}" bindtap="edit">
+      <view class="between"><view class="strong grow wrap">{{item.label}}</view><text class="link">修改　›</text></view>
+      <view class="between section">
+        <view class="muted"><text class="number">{{item.current}}</text> {{item.unit}}</view>
+        <view class="pill {{item.done ? 'done' : ''}}">{{item.status}}</view>
+      </view>
+      <view class="track" wx:if="{{item.percent !== null}}"><view class="fill" style="{{'width:' + item.percent + '%'}}"></view></view>
+      <view class="between tiny section"><text>{{item.key === 'week' ? '本周已练 · 周一开始' : item.key === 'lift' ? '历史最佳' : '最近一次体测'}}</text><text>{{item.prefix}} {{item.target}} {{item.unit}}</text></view>
+    </view>
+  </block>
+
+  <block wx:if="{{section.key !== 'goal' && rows.length}}">
+    <view class="between heading"><view class="strong">{{section.key === 'body' ? '体测记录' : '手动记录'}}</view><text class="tiny">点记录可修改</text></view>
+    <view class="card list">
+      <view class="between setting-line" wx:for="{{rows}}" wx:key="index" data-index="{{item.index}}" bindtap="edit">
+        <view class="grow"><view class="tiny">{{item.date}}</view><view class="wrap">{{item.summary}}</view></view>
+        <view class="muted">›</view>
+      </view>
+      <view class="center link" wx:if="{{more}}" bindtap="more">查看更多</view>
+    </view>
+  </block>
+</view>

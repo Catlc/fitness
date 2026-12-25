@@ -1,6 +1,6 @@
 <import src="../../lib/cards.wxml"/>
 <import src="../../lib/filters.wxml"/>
-<view class="screen top">
+<view class="screen top tab-screen">
   <view class="between head">
     <view><view class="muted">{{rows.length}} 个动作</view><view class="title">动作库</view></view>
     <view class="fav row {{filters.onlyFavorites ? 'on' : ''}}" bindtap="toggle"><image src="/assets/heart{{filters.onlyFavorites ? '-on' : ''}}.png"/>我的收藏 {{count}}</view>

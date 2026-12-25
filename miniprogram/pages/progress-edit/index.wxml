@@ -1,0 +1,51 @@
+<view class="screen" wx:if="{{type}}">
+  <view class="card">
+    <picker wx:if="{{type !== 'goal'}}" mode="date" value="{{form.date}}" end="{{today}}" start="1900-01-01" bindchange="chooseDate">
+      <view class="setting-line between"><text>{{type === 'body' ? '体测日期' : '训练日期'}}</text><text class="purple">{{form.date}}　⌄</text></view>
+    </picker>
+    <picker wx:else range="{{targets}}" range-key="label" value="{{targetIndex}}" bindchange="chooseTarget">
+      <view class="setting-line between"><text>目标项目</text><text class="purple">{{target.label}}　⌄</text></view>
+    </picker>
+    <block wx:if="{{type === 'body'}}">
+      <view class="setting-line between" wx:for="{{metrics}}" wx:key="key">
+        <text>{{item.label}}</text>
+        <input class="grow" type="digit" maxlength="7" value="{{form[item.key]}}" data-field="{{item.key}}" aria-label="{{item.label}}" bindinput="input" placeholder="选填"/>
+        <text class="muted unit">{{item.unit}}</text>
+      </view>
+    </block>
+    <block wx:if="{{type === 'pr' || target.key === 'lift'}}">
+      <view class="setting-line between">
+        <text>动作</text>
+        <input class="grow" type="text" maxlength="24" value="{{form.name}}" data-field="name" bindinput="input" aria-label="动作名称" placeholder="输入动作名称"/>
+        <picker range="{{names}}" bindchange="chooseName"><view class="pill">选择 ⌄</view></picker>
+      </view>
+    </block>
+    <block wx:if="{{type === 'pr'}}">
+      <view class="setting-line between">
+        <text>重量</text><input class="grow" type="digit" maxlength="7" value="{{form.kg}}" data-field="kg" bindinput="input" placeholder="填写重量" aria-label="重量"/><text class="muted unit">kg</text>
+      </view>
+      <view class="setting-line between">
+        <text>单组次数</text><input class="grow" type="number" maxlength="4" value="{{form.reps}}" data-field="reps" bindinput="input" aria-label="单组次数"/><text class="muted unit">次</text>
+      </view>
+    </block>
+    <block wx:if="{{type === 'goal'}}">
+      <view class="setting-line between">
+        <text>目标值</text><input class="grow" type="{{target.key === 'week' ? 'number' : 'digit'}}" maxlength="7" value="{{form.target}}" data-field="target" bindinput="input" placeholder="填写目标" aria-label="目标值"/><text class="muted unit">{{target.unit}}</text>
+      </view>
+      <view wx:if="{{target.key !== 'week' && target.key !== 'lift'}}" class="setting-line between">
+        <text>目标方向</text>
+        <view class="segments small">
+          <view class="seg {{form.direction === 'down' ? 'selected' : ''}}" data-value="down" bindtap="direction">降至</view>
+          <view class="seg {{form.direction === 'up' ? 'selected' : ''}}" data-value="up" bindtap="direction">增至</view>
+        </view>
+      </view>
+    </block>
+  </view>
+  <view class="note" wx:if="{{type === 'body'}}">{{editing ? '保存会更新这一天的体测。' : '每天一条体测，至少填写一项。'}} 数值最多保留两位小数。</view>
+  <view class="note" wx:elif="{{type === 'pr'}}">同一动作每天可补记一条成绩。名称与训练单一致时会一起比较，不计入训练次数。</view>
+  <view class="note" wx:elif="{{target.key === 'week'}}">每周一重新统计，只计算已保存的训练单。</view>
+  <view class="note" wx:elif="{{target.key === 'lift'}}">按动作名称匹配训练单和手动成绩，以历史最大重量计算进度。</view>
+  <view class="note" wx:else>用最近一次{{target.label}}判断是否达成目标。</view>
+  <button class="primary section" bindtap="save">保存{{type === 'goal' ? '目标' : '记录'}}</button>
+  <button class="remove" wx:if="{{editing}}" bindtap="remove">删除{{type === 'goal' ? '目标' : '记录'}}</button>
+</view>

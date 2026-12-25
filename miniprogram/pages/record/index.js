@@ -3,20 +3,30 @@ const store = require('../../lib/store')
 
 Page({
   data:{
+    creating:false, parts:training.parts,
     groups:[], cardio:{}, picker:null, minutes:0, typeIndex:0, intensityIndex:1,
     stretchParts:training.stretchParts, stretchModes:training.stretchModes,
     types:training.types, intensities:training.intensities
   },
-  onLoad() {
+  onLoad(options = {}) {
     this.sessionId = String(Date.now())
-    this.reset(store.read('part','chest'))
+    const creating = options.mode === 'create'
+    if (creating) wx.setNavigationBarTitle({ title:'新建训练' })
+    this.reset(store.read('part','chest'), creating)
   },
-  reset(part) {
-    const groups = training.createGroups(part, store.read('mode','solo'))
-    const cardio = {done:true, type:'坡度走', minutes:20, intensity:'中低强度'}
+  reset(part, creating = false) {
+    const groups = creating
+      ? training.phases.map(({key,label}) => ({ key, label, rows:[], count:0 }))
+      : training.createGroups(part, store.read('mode','solo'))
+    const cardio = {done:!creating, type:'坡度走', minutes:20, intensity:'中低强度'}
     this.editedTime = false
-    this.setData({ part, label:training.plans[part].label, groups, cardio, typeIndex:0, intensityIndex:1,
+    this.setData({ creating, part, label:training.plans[part].label, groups, cardio, typeIndex:0, intensityIndex:1,
       minutes:training.estimate(groups,cardio,part) })
+  },
+  choosePart(e) {
+    const part = e.currentTarget.dataset.key
+    this.setData({ part, label:training.plans[part].label })
+    this.estimate()
   },
   source() {
     wx.showActionSheet({
@@ -69,7 +79,9 @@ Page({
   },
   showDetail:store.showDetail,
   openPicker(e) {
-    this.refreshPicker({ phase:e.currentTarget.dataset.phase, part:'', mode:'' })
+    const phase = e.currentTarget.dataset.phase
+    const part = this.data.creating && phase === 'formal' ? this.data.part : ''
+    this.refreshPicker({ phase, part, mode:'' })
   },
   refreshPicker(filters) {
     const rows = training.filterLibrary(filters,[])

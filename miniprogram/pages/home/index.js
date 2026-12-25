@@ -1,8 +1,10 @@
 const { getPlan } = require('../../lib/training')
 const store = require('../../lib/store')
+const syncTab = require('../../lib/sync-tab')
 Page({
   data: { plan:null, last:null },
   onShow() {
+    syncTab(this)
     const part = store.read('part','chest')
     const plan = getPlan(part,store.read('mode','solo'))
     const profile = store.profile()

@@ -1,4 +1,4 @@
-<view class="screen top" wx:if="{{report}}">
+<view class="screen top tab-screen" wx:if="{{report}}">
   <navigator class="head row" url="/pages/settings/index">
     <view class="avatar center">{{avatar}}</view>
     <view class="grow"><view class="muted">{{profile.name}}</view><view class="title">我的</view></view>
@@ -22,13 +22,13 @@
     <view class="trend">
       <view wx:for="{{report.bars}}" wx:key="label" class="barcol">
         <text class="value">{{item.value || ''}}</text>
-        <view class="bar" style="height:{{item.height}}rpx"></view>
+        <view class="bar" style="{{'height:' + item.height + 'rpx'}}"></view>
         <view class="axis">{{item.label}}</view>
       </view>
     </view>
     <view class="between section"><text class="strong">部位分布</text><text class="tiny">{{report.example ? '按正式训练时长' : '按正式动作组数'}}</text></view>
     <view class="row dist" wx:for="{{report.parts}}" wx:key="name">
-      <text>{{item.name}}</text><view class="track grow"><view class="fill" style="width:{{item.value}}%"></view></view><text>{{item.value}}%</text>
+      <text>{{item.name}}</text><view class="track grow"><view class="fill" style="{{'width:' + item.value + '%'}}"></view></view><text>{{item.value}}%</text>
     </view>
     <view wx:if="{{!report.parts.length}}" class="muted section">暂无正式训练数据</view>
     <view wx:if="{{!last}}" class="between section">
@@ -42,7 +42,7 @@
     <navigator class="muted" wx:else url="/pages/record/index">还没有训练记录，去记录　›</navigator>
   </view>
   <view class="card section menu">
-    <navigator class="between setting-line" url="/pages/settings/index"><text>常去健身房</text><text class="muted gym">{{profile.gym || '未设置'}}　›</text></navigator>
+    <navigator class="between setting-line" url="/pages/gym/index"><text>我的健身房</text><text class="muted gym">{{profile.gym || '未设置'}}　›</text></navigator>
     <navigator class="between setting-line" url="/pages/settings/index"><text>训练偏好</text><text class="muted">{{profile.split}}　›</text></navigator>
     <view class="between setting-line" bindtap="favorites"><text>我的收藏</text><text class="muted">{{count}} 个　›</text></view>
     <navigator class="between setting-line" url="/pages/storage/index"><text>本地数据与备份</text><text class="muted">查看用量　›</text></navigator>

@@ -1,15 +1,21 @@
 <import src="../../lib/filters.wxml"/>
 <page-meta page-style="{{picker ? 'overflow:hidden;' : ''}}"/>
 <view class="screen">
-  <view class="source between card">
+  <view wx:if="{{creating}}" class="source card">
+    <view class="strong">训练部位</view>
+    <view class="segments section">
+      <view wx:for="{{parts}}" wx:key="key" class="seg {{part === item.key ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="choosePart">{{item.label}}</view>
+    </view>
+  </view>
+  <view wx:else class="source between card">
     <view><view class="tag">已自动带入</view><view class="strong">今天的{{label}}训练建议</view></view>
     <view class="pill" bindtap="source">更换来源</view>
   </view>
-  <view class="note">取消没做的动作，按实际情况修改重量、次数和组数。拉伸只勾选做过的动作。</view>
+  <view class="note" wx:if="{{!creating}}">取消没做的动作，按实际情况修改重量、次数和组数。拉伸只勾选做过的动作。</view>
   <view wx:for="{{groups}}" wx:key="key" wx:for-item="group" wx:for-index="gi">
-    <view class="heading between">
-      <view class="strong">{{group.label}} <text class="muted">{{group.count}} / {{group.rows.length}}</text></view>
-      <view class="pill" wx:if="{{group.key !== 'warmup'}}" data-phase="{{group.key}}" bindtap="openPicker">＋ 添加{{group.key === 'stretch' ? '拉伸' : '动作'}}</view>
+    <view class="between {{group.rows.length ? 'heading' : 'card section'}}">
+      <view class="strong">{{group.label}} <text class="muted" wx:if="{{group.rows.length}}">{{group.count}} / {{group.rows.length}}</text></view>
+      <view class="pill" wx:if="{{creating || group.key !== 'warmup'}}" data-phase="{{group.key}}" bindtap="openPicker">＋ 添加{{group.key === 'stretch' ? '拉伸' : group.key === 'warmup' ? '热身' : '动作'}}</view>
     </view>
     <view class="entry card {{row.done ? '' : 'skipped'}}" wx:for="{{group.rows}}" wx:key="id" wx:for-item="row" wx:for-index="ri">
       <view class="between">
@@ -38,7 +44,7 @@
     </view>
   </view>
   <view class="card section">
-    <view class="between"><view class="strong">练后有氧</view><view class="pill" bindtap="toggleCardio">{{cardio.done ? '✓ 已完成' : '＋ 本次未做'}}</view></view>
+    <view class="between"><view class="strong">练后有氧</view><view class="pill" bindtap="toggleCardio">{{cardio.done ? '✓ 已完成' : creating ? '＋ 添加有氧' : '＋ 本次未做'}}</view></view>
     <view class="cardio" wx:if="{{cardio.done}}">
       <view class="between setting-line"><text class="muted">类型</text><picker range="{{types}}" value="{{typeIndex}}" data-options="types" data-field="type" bindchange="pickCardio">{{cardio.type}}　⌄</picker></view>
       <view class="between setting-line"><text class="muted">强度</text><picker range="{{intensities}}" value="{{intensityIndex}}" data-options="intensities" data-field="intensity" bindchange="pickCardio">{{cardio.intensity}}　⌄</picker></view>
@@ -54,7 +60,8 @@
 </view>
 <view wx:if="{{picker}}" class="mask" catchtap="closePicker">
   <view class="sheet" catchtap="noop">
-    <view class="between"><view class="h2">添加{{picker.phase === 'stretch' ? '拉伸' : '正式动作'}}</view><view class="pill" bindtap="closePicker">关闭</view></view>
+    <view class="between"><view class="h2">添加{{picker.phase === 'stretch' ? '拉伸' : picker.phase === 'warmup' ? '热身动作' : '正式动作'}}</view><view class="pill" bindtap="closePicker">关闭</view></view>
+    <template wx:if="{{creating && picker.phase === 'formal'}}" is="choices" data="{{choices: parts, field:'part', value:picker.part, all:'全部'}}"/>
     <block wx:if="{{picker.phase === 'stretch'}}">
       <template is="choices" data="{{choices: stretchParts, field:'part', value:picker.part, all:'全部部位'}}"/>
       <template is="choices" data="{{choices: stretchModes, field:'mode', value:picker.mode, all:'全部人数'}}"/>

@@ -12,7 +12,7 @@ const {pages,tabBar} = require('../miniprogram/app.json')
 const bin = process.env.WX_COMPILER_DIR || '/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/node_modules/wcc-exec'
 let render
 if (fs.existsSync(path.join(bin,'wcc'))) {
-  const names = pages.map(page => './'+page)
+  const names = [...pages,'custom-tab-bar/index'].map(page => './'+page)
   const fileNames = ['./lib/cards.wxml','./lib/filters.wxml',...names.map(p=>p+'.wxml')]
   const code = execFileSync(path.join(bin,'wcc'),fileNames,{cwd:root,encoding:'utf8'})
   const context = {window:{},console}
@@ -39,6 +39,14 @@ global.wx = {
   showToast(){},navigateBack(){},switchTab(){},navigateTo(){}
 }
 global.Page = config => { definition = config }
+assert.equal(tabBar.custom,true)
+assert.equal(require('../miniprogram/custom-tab-bar/index.json').component,true)
+let bar
+global.Component = config => {
+  bar = { data:structuredClone(config.data), setData(update) { Object.assign(this.data,update) } }
+}
+require('../miniprogram/custom-tab-bar/index.js')
+assert.deepEqual(bar.data.tabs.map(t=>t.route),tabBar.list.map(t=>t.pagePath))
 const definitions = {}
 for (const page of pages) {
   JSON.parse(fs.readFileSync(path.join(root,page+'.json'),'utf8'))
@@ -49,7 +57,7 @@ function event(dataset,value) { return {currentTarget:{dataset},detail:{value}} 
 const seen = new Set()
 function page(name,options = {}) {
   const def = definitions[name]
-  const p = {...def, data:structuredClone(def.data), setData(updates){
+  const p = {...def, route:'pages/'+name+'/index', getTabBar:()=>bar, data:structuredClone(def.data), setData(updates){
     for (const [k,v] of Object.entries(updates)) {
       const keys = k.replace(/\[(\d+)\]/g,'.$1').split('.')
       const last = keys.pop()
@@ -67,7 +75,11 @@ function page(name,options = {}) {
     function walk(node) {
       const attr = node.attr || {}
       if (node.tag === 'wx-image') assert.ok(fs.existsSync(path.join(root,attr.src)),attr.src)
-      if (node.tag === 'wx-navigator') assert.ok(pages.includes(attr.url.slice(1)),attr.url)
+      if (node.tag === 'wx-navigator') {
+        const route = attr.url.slice(1).split('?')[0]
+        assert.ok(pages.includes(route),attr.url)
+        assert.equal(attr.openType==='switchTab',tabBar.list.some(t=>t.pagePath===route),attr.url)
+      }
       for (const key of Object.keys(attr).filter(k=>/^(bind|catch)/.test(k))) {
         assert.equal(typeof p[attr[key]],'function',name+': '+attr[key])
       }
@@ -123,6 +135,8 @@ assert.equal(lib.data.rows.length,3)
 lib.check('双人辅助肩后侧拉伸')
 page('detail',{id:'stretch-shoulder-partner'}).check('搭档怎么配合')
 const rec = page('record')
+assert.equal(rec.data.cardio.done,true)
+assert.equal(rec.data.cardio.minutes,20)
 rec.check('平板支撑')
 rec.openPicker(event({phase:'formal'}))
 rec.check('添加正式动作')
@@ -228,5 +242,151 @@ assert.equal(report(sample,'week',times[1]).sessions,2)
 assert.equal(report(sample,'year',times[2]).sessions,2)
 assert.equal(report(sample,'quarter',times[2]).sessions,2)
 assert.equal(report(sample,'month',times[2]).sessions,2)
+
+const gym = page('gym')
+gym.check('添加健身房')
+const profile = store.profile()
+gym.edit()
+gym.check('输入健身房名称')
+gym.input(event({},'  '))
+gym.save()
+assert.equal(gym.data.editing,true)
+gym.input(event({},'  山海健身  '))
+gym.save()
+assert.deepEqual(store.profile(),{...profile,gym:'山海健身'})
+gym.edit()
+gym.input(event({},'不保存'))
+gym.cancel()
+gym.check('山海健身')
+me.onShow()
+me.check('山海健身')
+const editProfile = page('settings')
+assert.equal(editProfile.data.gym,'山海健身')
+editProfile.edit(event({field:'gym'},'城市运动馆'))
+editProfile.save()
+gym.onShow()
+gym.check('城市运动馆')
+
+const progress = page('progress')
+progress.check('记下第一次体测')
+me.check('我的健身房')
+assert.ok(!tabBar.list.some(tab=>tab.pagePath===gym.route))
+for (const current of [home,lib,progress,me]) {
+  current.onShow()
+  assert.equal(bar.data.active,current.route)
+  if (!render) continue
+  const slots = render('./custom-tab-bar/index.wxml')(bar.data).children[0].children
+  assert.equal(slots.length,5)
+  const add = slots.splice(2,1)[0]
+  assert.equal(add.attr.url,'/pages/record/index?mode=create')
+  assert.equal(add.attr.openType || 'navigate','navigate')
+  slots.forEach((slot,i) => {
+    const tab = tabBar.list[i]
+    assert.equal(slot.attr.url,'/'+tab.pagePath)
+    assert.equal(slot.attr.openType,'switchTab')
+    assert.equal(slot.children[1].children[0],tab.text)
+    assert.equal(slot.children[0].attr.src,'/'+(tab.pagePath===current.route ? tab.selectedIconPath : tab.iconPath))
+  })
+}
+let title, destination
+wx.setNavigationBarTitle = opts => { title = opts.title }
+wx.navigateTo = opts => { destination = opts.url }
+const custom = page('record',{mode:'create'})
+assert.equal(title,'新建训练')
+assert.equal(custom.data.cardio.done,false)
+assert.equal(custom.data.minutes,0)
+assert.ok(custom.data.groups.every(g=>!g.rows.length))
+custom.check('添加有氧')
+custom.preview()
+assert.equal(destination,undefined)
+const preferredPart = store.read('part')
+custom.openPicker(event({phase:'warmup'}))
+custom.check('添加热身动作')
+custom.add(event({id:'warm-band'}))
+custom.choosePart(event({key:'back'}))
+custom.openPicker(event({phase:'formal'}))
+assert.equal(custom.data.picker.part,'back')
+custom.check('添加正式动作')
+custom.add(event({id:'seated-row'}))
+assert.equal(store.read('part'),preferredPart)
+custom.preview()
+assert.equal(destination,'/pages/result/index')
+assert.equal(store.history().length,1)
+const created = page('result')
+assert.equal(created.data.session.label,'背部')
+assert.deepEqual(created.data.session.items.map(item=>item.id),['warm-band','seated-row'])
+assert.equal(created.data.session.cardio.minutes,0)
+created.save()
+assert.equal(store.history().length,2)
+
+progress.edit(event({}))
+assert.equal(destination,'/pages/progress-edit/index?type=body')
+const body = page('progress-edit',{type:'body'})
+body.check('骨骼肌量')
+body.save()
+assert.equal(store.read('progress'),undefined)
+body.chooseDate(event({},'2023-12-01'))
+body.input(event({field:'weight'},'73'))
+body.input(event({field:'fat'},'22.3'))
+body.save()
+const today = page('progress-edit',{type:'body'})
+today.input(event({field:'weight'},'72.5'))
+today.save()
+assert.equal(page('progress-edit',{type:'body'}).data.editing,true)
+progress.onShow()
+progress.check('减少 0.5 kg')
+assert.equal(progress.data.chart.points.length,2)
+progress.chooseMetric(event({key:'fat'}))
+progress.check('首次记录')
+assert.equal(progress.data.chart.date,'2023-12-01')
+progress.select(event({index:1}))
+progress.check('坐姿划船')
+assert.ok(progress.data.best.some(b=>b.session===created.data.session.id))
+progress.showBest(event({id:created.data.session.id}))
+assert.equal(destination,'/pages/result/index?id='+created.data.session.id)
+const pr = page('progress-edit',{type:'pr'})
+pr.check('动作名称')
+pr.chooseName(event({},'0'))
+pr.input(event({field:'kg'},'80'))
+pr.input(event({field:'reps'},'3'))
+pr.save()
+progress.onShow()
+progress.check('卧推')
+progress.showBest(event({index:0}))
+assert.equal(destination,'/pages/progress-edit/index?type=pr&index=0')
+assert.equal(store.history().length,2)
+progress.select(event({index:2}))
+progress.check('设一个小目标')
+const weekly = page('progress-edit',{type:'goal'})
+weekly.check('每周训练')
+weekly.input(event({field:'target'},'3'))
+weekly.save()
+const weight = page('progress-edit',{type:'goal'})
+weight.chooseTarget(event({},'1'))
+weight.input(event({field:'target'},'75'))
+weight.check('增至')
+assert.equal(weight.data.form.direction,'up')
+weight.save()
+const lift = page('progress-edit',{type:'goal'})
+lift.chooseTarget(event({},'5'))
+lift.chooseName(event({},'0'))
+lift.input(event({field:'target'},'80'))
+lift.check('动作重量 PR')
+lift.save()
+progress.onShow()
+progress.check('已达成')
+progress.check('还差 2.5 kg')
+assert.equal(progress.data.goals.find(g=>g.key==='week').current,2)
+const remove = page('progress-edit',{type:'pr',index:'0'})
+remove.check('删除记录')
+remove.remove()
+modal.success({confirm:false})
+assert.equal(store.read('progress').pr.length,1)
+remove.remove()
+modal.success({confirm:true})
+progress.onShow()
+progress.check('等待首次成绩')
+assert.equal(store.read('progress').pr.length,0)
+assert.equal(store.profile().gym,'城市运动馆')
 assert.equal(seen.size,pages.length)
-console.log('OK: '+seen.size+' pages, plans, favorites, search, form validation, deduplication, history, reports and settings')
+console.log('OK: '+seen.size+' pages, tabs, custom workouts, gym, progress, PRs, goals, plans, favorites, history, reports and settings')

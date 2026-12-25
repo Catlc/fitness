@@ -1,0 +1,12 @@
+<view class="bar">
+  <block wx:for="{{tabs}}" wx:key="key">
+    <navigator wx:if="{{index === 2}}" class="slot create" url="/pages/record/index?mode=create" hover-class="pressed" aria-label="新建训练">
+      <view class="plus"></view>
+      <text>新建训练</text>
+    </navigator>
+    <navigator class="slot {{active === item.route ? 'active' : ''}}" open-type="switchTab" url="/{{item.route}}" hover-class="pressed">
+      <image class="icon" src="/assets/{{item.key}}{{active === item.route ? '-on' : ''}}.png"/>
+      <text>{{item.text}}</text>
+    </navigator>
+  </block>
+</view>

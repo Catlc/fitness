@@ -14,6 +14,7 @@ button.secondary { color: #6757e8; background: white; }
 button.primary.section { margin-top: 28rpx; }
 image { display: block; }
 .screen { min-height: 100vh; padding: 22rpx 32rpx calc(48rpx + env(safe-area-inset-bottom)); }
+.screen.tab-screen { padding-bottom: calc(168rpx + env(safe-area-inset-bottom)); }
 .top { background: linear-gradient(180deg, #def3ff, #edf6fc 320rpx, #f2f6fa 500rpx); }
 .row, .between, .center { display: flex; align-items: center; }
 .row { gap: 16rpx; }

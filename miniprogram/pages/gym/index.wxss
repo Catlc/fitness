@@ -1,0 +1,9 @@
+.gym-card {
+  text-align: center;
+  padding: 40rpx;
+  background: radial-gradient(circle at 50% 20%, #e1e0ff, transparent 45%), linear-gradient(145deg, white, #f1f0ff 68%, #e5f4ff);
+}
+.bench { width: 294rpx; height: 266rpx; margin: 0 auto 16rpx; }
+.name { margin-top: 10rpx; word-break: break-all; }
+.name-input { background: #fff; border-radius: 22rpx; margin-top: 18rpx; height: 94rpx; padding: 0 22rpx; }
+.gym-card .secondary.section { margin-top: 28rpx; }

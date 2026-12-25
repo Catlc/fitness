@@ -1,0 +1,19 @@
+<view class="screen top">
+  <view class="head title">我的健身房</view>
+  <view class="card gym-card">
+    <image class="bench" src="/assets/gym-bench.png" mode="aspectFit"/>
+    <view class="tag">常去健身房</view>
+    <block wx:if="{{editing}}">
+      <input class="name-input" maxlength="24" focus="{{editing}}" value="{{draft}}" placeholder="输入健身房名称" aria-label="健身房名称" bindinput="input" confirm-type="done" bindconfirm="save"/>
+      <view class="row section">
+        <button class="secondary grow" bindtap="cancel">取消</button>
+        <button class="primary grow" bindtap="save">保存</button>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="h2 name">{{gym || '你平时在哪儿训练？'}}</view>
+      <button class="{{gym ? 'secondary' : 'primary'}} section" bindtap="edit">{{gym ? '修改健身房' : '＋ 添加健身房'}}</button>
+    </block>
+  </view>
+  <view class="note center">名称保存在本机，也可以在个人设置中修改。</view>
+</view>

@@ -2,7 +2,10 @@
   "pages": [
     "pages/home/index",
     "pages/library/index",
+    "pages/progress/index",
     "pages/me/index",
+    "pages/progress-edit/index",
+    "pages/gym/index",
     "pages/plan/index",
     "pages/detail/index",
     "pages/record/index",
@@ -19,6 +22,7 @@
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
+    "custom": true,
     "color": "#8391a6",
     "selectedColor": "#6757e8",
     "backgroundColor": "#ffffff",
@@ -35,6 +39,12 @@
         "text": "动作库",
         "iconPath": "assets/library.png",
         "selectedIconPath": "assets/library-on.png"
+      },
+      {
+        "pagePath": "pages/progress/index",
+        "text": "进展",
+        "iconPath": "assets/progress.png",
+        "selectedIconPath": "assets/progress-on.png"
       },
       {
         "pagePath": "pages/me/index",

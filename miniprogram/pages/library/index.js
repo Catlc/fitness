@@ -1,10 +1,12 @@
 const { parts, phases, stretchParts, stretchModes, library, filterLibrary } = require('../../lib/training')
 const store = require('../../lib/store')
+const syncTab = require('../../lib/sync-tab')
 const defaults = { part:'', mode:'', equipment:'', search:'', phase:'formal', onlyFavorites:false }
 Page({
   data: { parts, phases, stretchParts, stretchModes, filters:defaults, rows:[], count:0,
     equipment:['徒手','哑铃','弹力带','器械'].map(key => ({ key, label:key })) },
   onShow() {
+    syncTab(this)
     const app = getApp()
     if (app.globalData.openFavorites) {
       app.globalData.openFavorites = false
